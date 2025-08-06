@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Place Order | Gigantic Digital Parnell</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="order.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Place Your Order</h1>
+  </header>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="order.html">Place Order</a>
+    <a href="my-orders.html">My Orders</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="index.html">Logout</a>
+  </nav>
+
+  <div class="container">
+    <form onsubmit="submitOrder(event)">
+      <label for="platform">Platform</label>
+      <select id="platform" required>
+        <option value="">-- Select Platform --</option>
+        <option value="TikTok">TikTok</option>
+        <option value="YouTube">YouTube</option>
+        <option value="Instagram">Instagram</option>
+      </select>
+
+      <label for="service">Service</label>
+      <select id="service" required>
+        <option value="">-- Select Service --</option>
+        <option value="Followers">Followers</option>
+        <option value="Views">Views</option>
+        <option value="Likes">Likes</option>
+        <option value="Watch Time">Watch Time</option>
+        <option value="Subscribers">Subscribers</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" placeholder="Enter quantity" required />
+
+      <label for="link">Link to Profile/Post</label>
+      <input type="url" id="link" placeholder="Paste the link here" required />
+
+      <button type="submit">Submit via WhatsApp</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Gigantic Digital Parnell | Kumasi, Ghana</p>
+  </footer>
+
+</body>
+</html>

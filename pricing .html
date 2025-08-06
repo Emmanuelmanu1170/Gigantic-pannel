@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Gigantic Digital Parnell</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header, footer {
+      background-color: #20232a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+    }
+    nav a:hover {
+      background-color: #444;
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #20232a;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    .pay-btn {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .pay-btn:hover {
+      background-color: #0c6cd4;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Pricing</h1>
+  <p>Affordable Social Media Growth Services</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="container">
+  <h2>TikTok Pricing</h2>
+  <table>
+    <tr><th>Service</th><th>Action</th></tr>
+    <tr><td>1,000 TikTok Followers</td><td><button class="pay-btn" onclick="payWithPaystack('TikTok Followers', 40)">Pay ₵40</button></td></tr>
+    <tr><td>1,000 TikTok Views</td><td><button class="pay-btn" onclick="payWithPaystack('TikTok Views', 10)">Pay ₵10</button></td></tr>
+    <tr><td>1,000 TikTok Likes</td><td><button class="pay-btn" onclick="payWithPaystack('TikTok Likes', 20)">Pay ₵20</button></td></tr>
+    <tr><td>60 Min Watch Time</td><td><button class="pay-btn" onclick="payWithPaystack('TikTok Watch Time', 35)">Pay ₵35</button></td></tr>
+  </table>
+  <h2>YouTube Pricing</h2>
+  <table>
+    <tr><th>Service</th><th>Action</th></tr>
+    <tr><td>100 YouTube Subscribers</td><td><button class="pay-btn" onclick="payWithPaystack('YouTube Subscribers', 60)">Pay ₵60</button></td></tr>
+    <tr><td>1,000 YouTube Views</td><td><button class="pay-btn" onclick="payWithPaystack('YouTube Views', 25)">Pay ₵25</button></td></tr>
+    <tr><td>1,000 YouTube Likes</td><td><button class="pay-btn" onclick="payWithPaystack('YouTube Likes', 35)">Pay ₵35</button></td></tr>
+    <tr><td>1,000 Watch Hours</td><td><button class="pay-btn" onclick="payWithPaystack('YouTube Watch Hours', 120)">Pay ₵120</button></td></tr>
+  </table>
+  <h2>Instagram Pricing</h2>
+  <table>
+    <tr><th>Service</th><th>Action</th></tr>
+    <tr><td>1,000 Instagram Followers</td><td><button class="pay-btn" onclick="payWithPaystack('Instagram Followers', 50)">Pay ₵50</button></td></tr>
+    <tr><td>1,000 Instagram Views</td><td><button class="pay-btn" onclick="payWithPaystack('Instagram Views', 15)">Pay ₵15</button></td></tr>
+    <tr><td>1,000 Instagram Likes</td><td><button class="pay-btn" onclick="payWithPaystack('Instagram Likes', 30)">Pay ₵30</button></td></tr>
+  </table>
+</div>
+<script>
+  function payWithPaystack(service, amount) {
+    let handler = PaystackPop.setup({
+      key: 'pk_live_ddbf47d168d6849ef29050ffc35c98a12e11e38b',
+      email: 'kwabenaemma0554263293@gmail.com',
+      amount: amount * 100,
+      currency: 'GHS',
+      ref: '' + Math.floor((Math.random() * 1000000000) + 1),
+      label: service,
+      callback: function(response){
+        window.location.href = 'https://wa.me/233554263293?text=Hello%2C%20I%20just%20paid%20for%20' + encodeURIComponent(service) + '%20-%20Reference:%20' + response.reference;
+      },
+      onClose: function(){
+        alert('Transaction was not completed.');
+      }
+    });
+    handler.openIframe();
+  }
+</script>
+<footer>
+  <p>&copy; 2025 Gigantic Digital Parnell | Kumasi, Ghana | Email: kwabenaemma0554263293@gmail.com</p>
+</footer>
+</body>
+</html>
